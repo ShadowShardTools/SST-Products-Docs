@@ -1,0 +1,105 @@
+{
+  "id": "doc-a0c29d2588ce40e6ac0714ef93f19563",
+  "title": "HBAO",
+  "content": [
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Intensity",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Controls how strong the occlusion darkening effect is.<br>Lower values = more subtle shading<br>Higher values = stronger and darker occlusion<br><br><strong>Performance impact: </strong><em>Low</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Radius",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Sets the sampling distance around each pixel for calculating Ambient Occlusion. A larger radius captures more of the surrounding area, creating a softer, more diffuse effect. However, it increases computation and can reduce performance.<br><br><strong>Performance impact: </strong><em>High</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Max Radius In Pixels",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Specifies the maximum radius in pixels for collecting samples, which can be adjusted to fine-tune AO effects across different screen resolutions. A lower value reduces the area sampled for AO, improving performance on higher resolutions.<br><br><br><strong>Performance impact: </strong><em>Medium</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Angle Bias",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Adjusts the minimum angle at which AO is calculated between surfaces. A higher bias helps reduce shadow artifacts on flat surfaces by ignoring very small angles, ensuring a cleaner appearance.<br><br><br><strong>Performance impact: </strong><em>Low</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Falloff",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Defines the maximum distance from the camera where HBAO is applied. Objects farther than this distance will not receive the AO effect. Using a lower falloff can improve performance in scenes with many distant objects (especially large outdoor scenes). <br><br><strong>Performance impact: </strong><em>Depends on the application</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Directions",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Controls the number of directions from which samples are taken to calculate the AO effect. Higher values increase shadow detail, particularly for complex surfaces, but at a high performance cost.<br><br><br><strong>Performance impact: </strong><em>High</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Samples",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Determines the number of samples taken per pixel within the set radius for AO calculation. More samples yield smoother, more realistic shading at the cost of performance, while fewer samples increase performance but may appear grainier.<br><br><strong>Performance impact: </strong><em>High</em>"
+      }
+    }
+  ],
+  "description": ""
+}

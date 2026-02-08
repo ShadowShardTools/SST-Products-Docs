@@ -1,0 +1,62 @@
+{
+  "id": "doc-3e7d0fbc-06c6-45ff-9bce-68092f005e3b",
+  "title": "SSAO",
+  "content": [
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Intensity",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Controls how strong the occlusion darkening effect is.<br>Lower values = more subtle shading<br>Higher values = stronger and darker occlusion<br><br><strong>Performance impact: </strong><em>Low</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Radius",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Defines the sampling radius used to calculate Ambient Occlusion.<br>The SSAO effect samples the normal texture around the current pixel within this radius. A larger radius creates wider and softer occlusion, but increases the cost.<br><br><strong>Performance impact: </strong><em>High</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Falloff",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Defines the maximum distance from the camera where SSAO is applied. Objects farther than this distance will not receive the AO effect. Using a lower falloff can improve performance in scenes with many distant objects (especially large outdoor scenes). <br><br><strong>Performance impact: </strong><em>Depends on the application</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Samples",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Controls how many samples are taken per pixel to calculate the SSAO value.<br>More samples produce smoother and more detailed AO, but reduce performance.<br><br><strong>Performance impact: </strong><em>High</em>"
+      }
+    }
+  ]
+}

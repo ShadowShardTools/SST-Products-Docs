@@ -1,0 +1,62 @@
+{
+  "id": "doc-32064ff5-dd45-44ff-b2f5-b349939327bc",
+  "title": "General Settings",
+  "content": [
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Direct Lighting Strength",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "<strong>Performance impact: </strong><em>Low</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "MultiBounce",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "MultiBounce is an ambient occlusion technique that simulates how light bounces multiple times within crevices and occluded areas, leading to more realistic shading and softer AO. This is only available in Deferred mode, when you use After Opaque.<br><br><strong>Performance impact: </strong><em>Low</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Noise Type",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "This property defines the type of noise the Ambient Occlusion Master effect uses.<br><br><strong>Interleaved Gradient Noise:</strong> Uses interleaved gradient noise to generate static AO.<br><strong>Pseudo Random:</strong> Uses pseudo random noise to generate static AO.<br><strong>Blue Noise:</strong> Uses a selection of blue noise textures to generate dynamic AO. This creates an animated effect as the texture changes with every frame, as a result the AO effect is more subtle when the camera is in motion.<br><br><strong>Performance impact: </strong><em>Low</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Blur Mode",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "This property defines the quality of blur that Unity applies to the AO effect. Higher quality blur creates a smoother, higher fidelity effect but requires more processing power.<br><strong></strong><br><strong>Performance impact: </strong><em>High</em>"
+      }
+    }
+  ]
+}

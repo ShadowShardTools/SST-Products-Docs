@@ -1,0 +1,77 @@
+{
+  "id": "doc-07d37f883dd847b19b608a2bafab33a3",
+  "title": "HDAO",
+  "content": [
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Intensity",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Controls how strong the occlusion darkening effect is.<br>Lower values = more subtle shading<br>Higher values = stronger and darker occlusion<br><br><strong>Performance impact: </strong><em>Low</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Reject Radius",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Sets the maximum distance threshold for rejecting samples in AO calculations. Samples beyond this radius will not contribute to AO, allowing finer control over occlusion edges but increasing performance cost when using higher values.<br><br><strong>Performance impact: </strong><em>High</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Accept Radius",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Defines the minimum distance within which samples are accepted in AO calculations. Samples within this radius are more likely to contribute to occlusion, resulting in softer shading at the cost of additional processing for fine distance detection.<br><br><strong>Performance impact: </strong><em>High</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Falloff",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Defines the maximum distance from the camera where HDAO is applied. Objects farther than this distance will not receive the AO effect. Using a lower falloff can improve performance in scenes with many distant objects (especially large outdoor scenes). <br><br><strong>Performance impact: </strong><em>Depends on the application</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Samples",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Controls how many samples are taken per pixel to calculate the HDAO value.<br>More samples produce smoother and more detailed AO, but reduce performance.<br><br><strong>Performance impact: </strong><em>High</em>"
+      }
+    }
+  ],
+  "description": ""
+}

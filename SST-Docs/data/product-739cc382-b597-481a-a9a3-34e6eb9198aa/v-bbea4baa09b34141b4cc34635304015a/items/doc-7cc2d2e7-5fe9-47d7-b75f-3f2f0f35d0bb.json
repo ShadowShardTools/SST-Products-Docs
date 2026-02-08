@@ -1,0 +1,78 @@
+{
+  "id": "doc-7cc2d2e7-5fe9-47d7-b75f-3f2f0f35d0bb",
+  "title": "General Setup",
+  "content": [
+    {
+      "type": "text",
+      "textData": {
+        "text": "To begin using the asset in your Unity project, you&#39;ll need to configure your URP Universal Renderer and URP Asset."
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "AOM Renderer Feature",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "image",
+      "imageData": {
+        "image": {
+          "src": "/SST-Docs/data/product-739cc382-b597-481a-a9a3-34e6eb9198aa/v-bbea4baa09b34141b4cc34635304015a/images/Screenshot 2026-02-08 164108.png",
+          "alt": "AOM Render Feature"
+        },
+        "alignment": "center",
+        "scale": 0.5
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "In order to work with the physical shading model (without After Opaque), add a Renderer Asset to your URP that will take into account that you have SSAO enabled. This is so that when Unity builds your project, it does not remove the keywords that are necessary for Ambient Occlusion Master to work."
+      }
+    },
+    {
+      "type": "image",
+      "imageData": {
+        "image": {
+          "src": "/SST-Docs/data/product-739cc382-b597-481a-a9a3-34e6eb9198aa/v-bbea4baa09b34141b4cc34635304015a/images/Screenshot 2026-02-08 174611.png",
+          "alt": "SSAO Compile Render Data"
+        },
+        "alignment": "center",
+        "scale": 0.5
+      }
+    },
+    {
+      "type": "image",
+      "imageData": {
+        "image": {
+          "src": "/SST-Docs/data/product-739cc382-b597-481a-a9a3-34e6eb9198aa/v-bbea4baa09b34141b4cc34635304015a/images/Screenshot 2026-02-08 174615.png",
+          "alt": "URP Render Asset"
+        },
+        "alignment": "center",
+        "scale": 0.5
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "AOM Volume Component",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "image",
+      "imageData": {
+        "image": {
+          "src": "/SST-Docs/data/product-739cc382-b597-481a-a9a3-34e6eb9198aa/v-bbea4baa09b34141b4cc34635304015a/images/Screenshot 2026-02-08 164502.png",
+          "alt": "AOM Volume Component"
+        },
+        "alignment": "center",
+        "scale": 0.5
+      }
+    }
+  ]
+}

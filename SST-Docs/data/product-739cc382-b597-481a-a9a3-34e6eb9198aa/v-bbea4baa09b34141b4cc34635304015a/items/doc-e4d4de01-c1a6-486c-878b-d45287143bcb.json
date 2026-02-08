@@ -1,0 +1,63 @@
+{
+  "id": "doc-e4d4de01-c1a6-486c-878b-d45287143bcb",
+  "title": "Support & Contact Us",
+  "content": [
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Support\n",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "For support and inquiries regarding ShadowShard - URP Ambient Occlusion Master, please feel free<br>to reach out through the following channels:"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Discord",
+        "level": 2,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "Join us on Discord for community support, where you can ask questions, share your experiences,<br>and offer suggestions. The invite to the Discord server can be found on the asset store page or within<br>the asset&#39;s documentation - <a href=\"https://discord.gg/QyQACA5YvA\" target=\"_blank\" rel=\"noopener noreferrer\">Discord</a>."
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Email",
+        "level": 2,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "For direct support, you can email us at <strong><em>shadowshardtools@gmail.com</em></strong>."
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Contact Us",
+        "level": 1,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "You can also contact us regarding partnership opportunities or custom service orders tailored to your project’s needs.<br><br>Visit the Contact Us section on our website: <a href=\"https://shadowshardtools.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">https://shadowshardtools.github.io/</a>"
+      }
+    }
+  ],
+  "description": ""
+}

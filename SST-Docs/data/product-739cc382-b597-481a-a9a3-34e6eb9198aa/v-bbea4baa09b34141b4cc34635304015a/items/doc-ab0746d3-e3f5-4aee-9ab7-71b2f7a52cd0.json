@@ -1,0 +1,23 @@
+{
+  "id": "doc-ab0746d3-e3f5-4aee-9ab7-71b2f7a52cd0",
+  "title": "XR",
+  "content": [
+    {
+      "type": "text",
+      "textData": {
+        "text": "To enable XR support - add the keywords highlighted in the picture."
+      }
+    },
+    {
+      "type": "image",
+      "imageData": {
+        "image": {
+          "src": "/SST-Docs/data/product-739cc382-b597-481a-a9a3-34e6eb9198aa/v-bbea4baa09b34141b4cc34635304015a/images/Screenshot 2026-02-08 163648.png",
+          "alt": "Custom scripting symbols"
+        },
+        "alignment": "center",
+        "scale": 0.6
+      }
+    }
+  ]
+}

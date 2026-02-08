@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URP AOM - Documentation</title>
+  <link rel="stylesheet" href="../../static-styles/site.css">
+  <link rel="stylesheet" href="../../static-styles/static-code-block.css">
+  <link rel="stylesheet" href="../../static-styles/static-carousel.css">
+  <link rel="stylesheet" href="../../static-styles/static-compare.css">
+  <link rel="stylesheet" href="../../static-styles/prism-tomorrow.css">
+  <link rel="stylesheet" href="../../static-styles/splide.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+    
+    :root {
+      --page-width: 8.5in;
+      --page-height: 11in;
+      --page-padding-top: 20px;
+      --page-padding-right: 10px;
+      --page-padding-bottom: 10px;
+      --page-padding-left: 20px;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #3a3a3a;
+      min-height: 100vh;
+    }
+    
+    .prose {
+      font-family: 'Libre Baskerville', serif;
+    }
+    
+    .page {
+      width: var(--page-width);
+      min-height: var(--page-height);
+      padding: var(--page-padding-top) var(--page-padding-right) var(--page-padding-bottom) var(--page-padding-left);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      margin: 24px auto;
+      box-sizing: border-box;
+    }
+    
+    .page-content {
+      min-height: calc(var(--page-height) - var(--page-padding-top) - var(--page-padding-bottom));
+    }
+
+    .toc-entry {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .toc-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toc-leader {
+      flex: 1;
+      border-bottom: 1px dotted rgba(148, 163, 184, 0.9);
+      transform: translateY(-0.15em);
+    }
+
+    .toc-page {
+      min-width: 2.5rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media print {
+      @page {
+        size: Letter;
+        margin: 0;
+      }
+      body {
+        background-color: white !important;
+      }
+      .page {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        padding: var(--page-padding-top) var(--page-padding-right) var(--page-padding-bottom) var(--page-padding-left);
+        box-shadow: none;
+        page-break-after: always;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="py-8">
+  <!-- Cover Page -->
+  <div class="page bg-gray-100 dark:bg-zinc-900">
+    <div class="page-content flex flex-col justify-center items-center text-center">
+      <h1 class="text-6xl font-black tracking-tight mb-6 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">URP AOM</h1>
+      <div class="w-32 h-1 bg-blue-600 mb-6"></div>
+      <p class="text-xl font-semibold text-sm text-gray-400">Version v1.0</p>
+      <div class="mt-16 text-sm font-mono text-sm text-gray-400">
+        <p>Generated: 2/8/2026</p>
+        <p>SST-Docs Engine</p>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Table of Contents Page -->
+  <div class="page bg-gray-100 dark:bg-zinc-900">
+    <div class="page-content">
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+            <div class="flex flex-col items-center gap-1 text-center w-full">
+              <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"></line><line x1="8" x2="21" y1="12" y2="12"></line><line x1="8" x2="21" y1="18" y2="18"></line><line x1="3" x2="3.01" y1="6" y2="6"></line><line x1="3" x2="3.01" y1="12" y2="12"></line><line x1="3" x2="3.01" y1="18" y2="18"></line></svg>
+              <h1 aria-label="Table of Contents">Table of Contents</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="space-y-3">
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">1.</span>
+            <span style="display:inline-block; width:0rem;"></span>
+            <a href="#doc-doc-1887e11b-326b-4401-a71f-7744b63d7a5c" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">Introduction</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">3</span>
+          </li>
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">2.</span>
+            <span style="display:inline-block; width:0rem;"></span>
+            <a href="#doc-doc-e4d4de01-c1a6-486c-878b-d45287143bcb" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">Support &amp; Contact Us</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">4</span>
+          </li>
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">3.</span>
+            <span style="display:inline-block; width:0rem;"></span>
+            <a href="#doc-category-cat-0064222f-f2c4-4085-bec6-e82a4e1d3847" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">Settings</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">5</span>
+          </li>
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">4.</span>
+            <span style="display:inline-block; width:1.25rem;"></span>
+            <a href="#doc-doc-32064ff5-dd45-44ff-b2f5-b349939327bc" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">General Settings</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">6</span>
+          </li>
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">5.</span>
+            <span style="display:inline-block; width:1.25rem;"></span>
+            <a href="#doc-doc-eeaac99e-9908-40c4-90ce-8c9f861e209e" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">Rendering Settings</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">7</span>
+          </li>
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">6.</span>
+            <span style="display:inline-block; width:1.25rem;"></span>
+            <a href="#doc-doc-3e7d0fbc-06c6-45ff-9bce-68092f005e3b" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">SSAO</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">8</span>
+          </li>
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">7.</span>
+            <span style="display:inline-block; width:1.25rem;"></span>
+            <a href="#doc-doc-07d37f883dd847b19b608a2bafab33a3" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">HDAO</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">9</span>
+          </li>
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">8.</span>
+            <span style="display:inline-block; width:1.25rem;"></span>
+            <a href="#doc-doc-a0c29d2588ce40e6ac0714ef93f19563" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">HBAO</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">10</span>
+          </li>
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">9.</span>
+            <span style="display:inline-block; width:1.25rem;"></span>
+            <a href="#doc-doc-a6ce88968635416e9c5baf84a32021f2" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">GTAO</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">11</span>
+          </li>
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">10.</span>
+            <span style="display:inline-block; width:0rem;"></span>
+            <a href="#doc-category-cat-d665d978-f67f-4bef-a198-191339c4d508" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">Getting Started</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">12</span>
+          </li>
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">11.</span>
+            <span style="display:inline-block; width:1.25rem;"></span>
+            <a href="#doc-doc-7cc2d2e7-5fe9-47d7-b75f-3f2f0f35d0bb" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">General Setup</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">13</span>
+          </li>
+        
+          <li class="toc-entry">
+            <span class="text-gray-400 font-mono text-sm w-8">12.</span>
+            <span style="display:inline-block; width:1.25rem;"></span>
+            <a href="#doc-doc-ab0746d3-e3f5-4aee-9ab7-71b2f7a52cd0" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60 toc-title">XR</a>
+            <span class="toc-leader" aria-hidden="true"></span>
+            <span class="text-gray-400 font-mono text-sm toc-page">14</span>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+  
+
+  <!-- Document Pages -->
+  
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-doc-1887e11b-326b-4401-a71f-7744b63d7a5c">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <h1 aria-label="Introduction">Introduction</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">Introduction</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 1 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        
+        
+        <div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300"><strong>URP Ambient Occlusion Master</strong> is a Unity URP asset that enhances the way Ambient Occlusion is rendered in your projects.<br>It integrates directly into the Universal Render Pipeline using a dedicated Renderer Feature and a Volume Component, so you can enable and control Ambient Occlusion through Unity’s standard rendering workflow.<br>The asset includes multiple Ambient Occlusion techniques, allowing you to choose the style and quality level that best fits your project — from lightweight setups to higher fidelity solutions.</p></div>
+
+<div class=""><div class=""><h2 id="who-this-is-for" data-anchor-id="who-this-is-for" class="text-left font-bold scroll-mt-20 group relative text-2xl font-semibold text-gray-800 mb-4 mt-8 first:mt-0 dark:text-gray-100">Who This Is For<a href="#who-this-is-for" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h2></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">This asset is designed for Unity URP developers who want:</p></div>
+
+<ul role="list" class="mb-2 list-inside text-gray-700 mb-2 space-y-1 dark:text-gray-300 list-disc ml-4 text-left">
+  <li role="listitem">Better AO control than the default URP solution</li>
+  <li role="listitem">Flexible quality settings for different platforms (PC / mobile / XR)</li>
+  <li role="listitem">A clean workflow using Unity’s standard URP Volume system</li>
+</ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-doc-e4d4de01-c1a6-486c-878b-d45287143bcb">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <h1 aria-label="Support &amp; Contact Us">Support &amp; Contact Us</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">Support &amp; Contact Us</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 2 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        
+        
+        <div class=""><div class=""><h1 id="support" data-anchor-id="support" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Support
+<a href="#support" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">For support and inquiries regarding ShadowShard - URP Ambient Occlusion Master, please feel free<br>to reach out through the following channels:</p></div>
+
+<div class=""><div class=""><h2 id="discord" data-anchor-id="discord" class="text-left font-bold scroll-mt-20 group relative text-2xl font-semibold text-gray-800 mb-4 mt-8 first:mt-0 dark:text-gray-100">Discord<a href="#discord" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h2></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Join us on Discord for community support, where you can ask questions, share your experiences,<br>and offer suggestions. The invite to the Discord server can be found on the asset store page or within<br>the asset&amp;#39;s documentation - <a href="https://discord.gg/QyQACA5YvA" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60">Discord</a>.</p></div>
+
+<div class=""><div class=""><h2 id="email" data-anchor-id="email" class="text-left font-bold scroll-mt-20 group relative text-2xl font-semibold text-gray-800 mb-4 mt-8 first:mt-0 dark:text-gray-100">Email<a href="#email" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h2></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">For direct support, you can email us at <strong><em>shadowshardtools@gmail.com</em></strong>.</p></div>
+
+<div class=""><div class=""><h1 id="contact-us" data-anchor-id="contact-us" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Contact Us<a href="#contact-us" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">You can also contact us regarding partnership opportunities or custom service orders tailored to your project’s needs.<br><br>Visit the Contact Us section on our website: <a href="https://shadowshardtools.github.io/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-700 hover:underline underline-offset-2 decoration-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 rounded dark:text-indigo-400-300 dark:hover:text-indigo-200 dark:focus-visible:ring-indigo-500/60">https://shadowshardtools.github.io/</a></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-category-cat-0064222f-f2c4-4085-bec6-e82a4e1d3847">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5l2 2h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"></path></svg>
+              <h1 aria-label="Settings">Settings</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">Settings</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 3 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><a href="#doc-doc-32064ff5-dd45-44ff-b2f5-b349939327bc" class="p-4 rounded-xl text-left transition-colors bg-stone-200 border border-stone-400 hover:bg-stone-300 dark:bg-indigo-900/50 dark:border-indigo-800 dark:hover:bg-indigo-700/70 block">
+                  <div class="flex items-center gap-2 text-lg font-semibold mb-1 text-stone-700 dark:text-gray-50">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                    <h3>General Settings</h3>
+                  </div>
+                  
+                </a><a href="#doc-doc-eeaac99e-9908-40c4-90ce-8c9f861e209e" class="p-4 rounded-xl text-left transition-colors bg-stone-200 border border-stone-400 hover:bg-stone-300 dark:bg-indigo-900/50 dark:border-indigo-800 dark:hover:bg-indigo-700/70 block">
+                  <div class="flex items-center gap-2 text-lg font-semibold mb-1 text-stone-700 dark:text-gray-50">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                    <h3>Rendering Settings</h3>
+                  </div>
+                  
+                </a><a href="#doc-doc-3e7d0fbc-06c6-45ff-9bce-68092f005e3b" class="p-4 rounded-xl text-left transition-colors bg-stone-200 border border-stone-400 hover:bg-stone-300 dark:bg-indigo-900/50 dark:border-indigo-800 dark:hover:bg-indigo-700/70 block">
+                  <div class="flex items-center gap-2 text-lg font-semibold mb-1 text-stone-700 dark:text-gray-50">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                    <h3>SSAO</h3>
+                  </div>
+                  
+                </a><a href="#doc-doc-07d37f883dd847b19b608a2bafab33a3" class="p-4 rounded-xl text-left transition-colors bg-stone-200 border border-stone-400 hover:bg-stone-300 dark:bg-indigo-900/50 dark:border-indigo-800 dark:hover:bg-indigo-700/70 block">
+                  <div class="flex items-center gap-2 text-lg font-semibold mb-1 text-stone-700 dark:text-gray-50">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                    <h3>HDAO</h3>
+                  </div>
+                  
+                </a><a href="#doc-doc-a0c29d2588ce40e6ac0714ef93f19563" class="p-4 rounded-xl text-left transition-colors bg-stone-200 border border-stone-400 hover:bg-stone-300 dark:bg-indigo-900/50 dark:border-indigo-800 dark:hover:bg-indigo-700/70 block">
+                  <div class="flex items-center gap-2 text-lg font-semibold mb-1 text-stone-700 dark:text-gray-50">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                    <h3>HBAO</h3>
+                  </div>
+                  
+                </a><a href="#doc-doc-a6ce88968635416e9c5baf84a32021f2" class="p-4 rounded-xl text-left transition-colors bg-stone-200 border border-stone-400 hover:bg-stone-300 dark:bg-indigo-900/50 dark:border-indigo-800 dark:hover:bg-indigo-700/70 block">
+                  <div class="flex items-center gap-2 text-lg font-semibold mb-1 text-stone-700 dark:text-gray-50">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                    <h3>GTAO</h3>
+                  </div>
+                  
+                </a></div>
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-doc-32064ff5-dd45-44ff-b2f5-b349939327bc">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <h1 aria-label="General Settings">General Settings</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" >
+                  <span class="cursor-default">Settings</span>
+                  <span aria-hidden="true">/</span>
+                </li>
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">General Settings</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 4 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        
+        
+        <div class=""><div class=""><h1 id="direct-lighting-strength" data-anchor-id="direct-lighting-strength" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Direct Lighting Strength<a href="#direct-lighting-strength" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300"><strong>Performance impact: </strong><em>Low</em></p></div>
+
+<div class=""><div class=""><h1 id="multibounce" data-anchor-id="multibounce" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">MultiBounce<a href="#multibounce" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">MultiBounce is an ambient occlusion technique that simulates how light bounces multiple times within crevices and occluded areas, leading to more realistic shading and softer AO. This is only available in Deferred mode, when you use After Opaque.<br><br><strong>Performance impact: </strong><em>Low</em></p></div>
+
+<div class=""><div class=""><h1 id="noise-type" data-anchor-id="noise-type" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Noise Type<a href="#noise-type" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">This property defines the type of noise the Ambient Occlusion Master effect uses.<br><br><strong>Interleaved Gradient Noise:</strong> Uses interleaved gradient noise to generate static AO.<br><strong>Pseudo Random:</strong> Uses pseudo random noise to generate static AO.<br><strong>Blue Noise:</strong> Uses a selection of blue noise textures to generate dynamic AO. This creates an animated effect as the texture changes with every frame, as a result the AO effect is more subtle when the camera is in motion.<br><br><strong>Performance impact: </strong><em>Low</em></p></div>
+
+<div class=""><div class=""><h1 id="blur-mode" data-anchor-id="blur-mode" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Blur Mode<a href="#blur-mode" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">This property defines the quality of blur that Unity applies to the AO effect. Higher quality blur creates a smoother, higher fidelity effect but requires more processing power.<br><strong></strong><br><strong>Performance impact: </strong><em>High</em></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-doc-eeaac99e-9908-40c4-90ce-8c9f861e209e">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <h1 aria-label="Rendering Settings">Rendering Settings</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" >
+                  <span class="cursor-default">Settings</span>
+                  <span aria-hidden="true">/</span>
+                </li>
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">Rendering Settings</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 5 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        
+        
+        <div class=""><div class=""><h1 id="debug-mode" data-anchor-id="debug-mode" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Debug Mode<a href="#debug-mode" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Enables a view mode that visualizes the Ambient Occlusion effect, helping developers see the AO pass separately from other rendering effects. This is useful for fine-tuning AO settings and understanding its effect on the scene.<br><strong></strong><br><strong>Performance impact: </strong><em>High</em></p></div>
+
+<div class=""><div class=""><h1 id="render-path" data-anchor-id="render-path" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Render Path<a href="#render-path" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Defines the render path used to calculate the Ambient Occlusion effect. It is important to select a rendering path that matches the one set in the URP Settings Asset to avoid mismatches. The performance impact of this setting depends on the rendering configuration and the application.<br><br><strong>Performance impact: </strong><em>Depends on application</em></p></div>
+
+<div class=""><div class=""><h1 id="after-opaque" data-anchor-id="after-opaque" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">After Opaque<a href="#after-opaque" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">When you enable After Opaque, Unity calculates and applies the AO effect after the opaque render pass. This can increase performance when used with Depth as the Source for normal vector values as Unity does not perform the skips depth prepass to calculate AO and instead uses the existing depth values.<br><strong>After Opaque</strong> can also increase performance on mobile devices that use tile-based rendering.<br><br><strong>Performance impact: </strong><em>Medium</em></p></div>
+
+<div class=""><div class=""><h1 id="downsample" data-anchor-id="downsample" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Downsample<a href="#downsample" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Selecting this check box reduces the resolution of the Pass that calculates the Ambient Occlusion effect by a factor of two.<br>The reduction in resolution of the Ambient Occlusion Pass by a factor of two reduces the pixel count to process by a factor of four. This reduces the load on the GPU significantly, but makes the effect less detailed.<br><strong></strong><br><strong>Performance impact: </strong><em>High</em></p></div>
+
+<div class=""><div class=""><h1 id="depth-source" data-anchor-id="depth-source" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Depth Source<a href="#depth-source" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Select the source of the normal vector values. The Ambient Occlusion Master Renderer Feature uses normal vectors for<br>calculating how exposed each point on a surface is to ambient lighting.<br><br><strong>Depth Normals:</strong> AO uses the normal texture generated by the DepthNormals Pass. This option lets Unity make use of a more accurate normal texture.<br><strong></strong><br><strong>Depth:</strong> AO does not use the DepthNormals Pass to generate the normal texture. AO reconstructs the normal vectors using the depth texture instead. Use this option only if you want to avoid using the DepthNormals Pass block in your custom shaders.<br><br><strong>Performance impact: </strong><em>Depends on application</em></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-doc-3e7d0fbc-06c6-45ff-9bce-68092f005e3b">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <h1 aria-label="SSAO">SSAO</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" >
+                  <span class="cursor-default">Settings</span>
+                  <span aria-hidden="true">/</span>
+                </li>
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">SSAO</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 6 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        
+        
+        <div class=""><div class=""><h1 id="intensity" data-anchor-id="intensity" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Intensity<a href="#intensity" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Controls how strong the occlusion darkening effect is.<br>Lower values = more subtle shading<br>Higher values = stronger and darker occlusion<br><br><strong>Performance impact: </strong><em>Low</em></p></div>
+
+<div class=""><div class=""><h1 id="radius" data-anchor-id="radius" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Radius<a href="#radius" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Defines the sampling radius used to calculate Ambient Occlusion.<br>The SSAO effect samples the normal texture around the current pixel within this radius. A larger radius creates wider and softer occlusion, but increases the cost.<br><br><strong>Performance impact: </strong><em>High</em></p></div>
+
+<div class=""><div class=""><h1 id="falloff" data-anchor-id="falloff" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Falloff<a href="#falloff" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Defines the maximum distance from the camera where SSAO is applied. Objects farther than this distance will not receive the AO effect. Using a lower falloff can improve performance in scenes with many distant objects (especially large outdoor scenes). <br><br><strong>Performance impact: </strong><em>Depends on the application</em></p></div>
+
+<div class=""><div class=""><h1 id="samples" data-anchor-id="samples" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Samples<a href="#samples" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Controls how many samples are taken per pixel to calculate the SSAO value.<br>More samples produce smoother and more detailed AO, but reduce performance.<br><br><strong>Performance impact: </strong><em>High</em></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-doc-07d37f883dd847b19b608a2bafab33a3">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <h1 aria-label="HDAO">HDAO</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" >
+                  <span class="cursor-default">Settings</span>
+                  <span aria-hidden="true">/</span>
+                </li>
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">HDAO</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 7 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        
+        
+        <div class=""><div class=""><h1 id="intensity" data-anchor-id="intensity" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Intensity<a href="#intensity" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Controls how strong the occlusion darkening effect is.<br>Lower values = more subtle shading<br>Higher values = stronger and darker occlusion<br><br><strong>Performance impact: </strong><em>Low</em></p></div>
+
+<div class=""><div class=""><h1 id="reject-radius" data-anchor-id="reject-radius" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Reject Radius<a href="#reject-radius" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Sets the maximum distance threshold for rejecting samples in AO calculations. Samples beyond this radius will not contribute to AO, allowing finer control over occlusion edges but increasing performance cost when using higher values.<br><br><strong>Performance impact: </strong><em>High</em></p></div>
+
+<div class=""><div class=""><h1 id="accept-radius" data-anchor-id="accept-radius" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Accept Radius<a href="#accept-radius" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Defines the minimum distance within which samples are accepted in AO calculations. Samples within this radius are more likely to contribute to occlusion, resulting in softer shading at the cost of additional processing for fine distance detection.<br><br><strong>Performance impact: </strong><em>High</em></p></div>
+
+<div class=""><div class=""><h1 id="falloff" data-anchor-id="falloff" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Falloff<a href="#falloff" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Defines the maximum distance from the camera where HDAO is applied. Objects farther than this distance will not receive the AO effect. Using a lower falloff can improve performance in scenes with many distant objects (especially large outdoor scenes). <br><br><strong>Performance impact: </strong><em>Depends on the application</em></p></div>
+
+<div class=""><div class=""><h1 id="samples" data-anchor-id="samples" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Samples<a href="#samples" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Controls how many samples are taken per pixel to calculate the HDAO value.<br>More samples produce smoother and more detailed AO, but reduce performance.<br><br><strong>Performance impact: </strong><em>High</em></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-doc-a0c29d2588ce40e6ac0714ef93f19563">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <h1 aria-label="HBAO">HBAO</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" >
+                  <span class="cursor-default">Settings</span>
+                  <span aria-hidden="true">/</span>
+                </li>
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">HBAO</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 8 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        
+        
+        <div class=""><div class=""><h1 id="intensity" data-anchor-id="intensity" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Intensity<a href="#intensity" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Controls how strong the occlusion darkening effect is.<br>Lower values = more subtle shading<br>Higher values = stronger and darker occlusion<br><br><strong>Performance impact: </strong><em>Low</em></p></div>
+
+<div class=""><div class=""><h1 id="radius" data-anchor-id="radius" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Radius<a href="#radius" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Sets the sampling distance around each pixel for calculating Ambient Occlusion. A larger radius captures more of the surrounding area, creating a softer, more diffuse effect. However, it increases computation and can reduce performance.<br><br><strong>Performance impact: </strong><em>High</em></p></div>
+
+<div class=""><div class=""><h1 id="max-radius-in-pixels" data-anchor-id="max-radius-in-pixels" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Max Radius In Pixels<a href="#max-radius-in-pixels" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Specifies the maximum radius in pixels for collecting samples, which can be adjusted to fine-tune AO effects across different screen resolutions. A lower value reduces the area sampled for AO, improving performance on higher resolutions.<br><br><br><strong>Performance impact: </strong><em>Medium</em></p></div>
+
+<div class=""><div class=""><h1 id="angle-bias" data-anchor-id="angle-bias" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Angle Bias<a href="#angle-bias" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Adjusts the minimum angle at which AO is calculated between surfaces. A higher bias helps reduce shadow artifacts on flat surfaces by ignoring very small angles, ensuring a cleaner appearance.<br><br><br><strong>Performance impact: </strong><em>Low</em></p></div>
+
+<div class=""><div class=""><h1 id="falloff" data-anchor-id="falloff" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Falloff<a href="#falloff" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Defines the maximum distance from the camera where HBAO is applied. Objects farther than this distance will not receive the AO effect. Using a lower falloff can improve performance in scenes with many distant objects (especially large outdoor scenes). <br><br><strong>Performance impact: </strong><em>Depends on the application</em></p></div>
+
+<div class=""><div class=""><h1 id="directions" data-anchor-id="directions" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Directions<a href="#directions" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Controls the number of directions from which samples are taken to calculate the AO effect. Higher values increase shadow detail, particularly for complex surfaces, but at a high performance cost.<br><br><br><strong>Performance impact: </strong><em>High</em></p></div>
+
+<div class=""><div class=""><h1 id="samples" data-anchor-id="samples" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Samples<a href="#samples" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Determines the number of samples taken per pixel within the set radius for AO calculation. More samples yield smoother, more realistic shading at the cost of performance, while fewer samples increase performance but may appear grainier.<br><br><strong>Performance impact: </strong><em>High</em></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-doc-a6ce88968635416e9c5baf84a32021f2">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <h1 aria-label="GTAO">GTAO</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" >
+                  <span class="cursor-default">Settings</span>
+                  <span aria-hidden="true">/</span>
+                </li>
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">GTAO</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 9 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        
+        
+        <div class=""><div class=""><h1 id="intensity" data-anchor-id="intensity" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Intensity<a href="#intensity" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Controls how strong the occlusion darkening effect is.<br>Lower values = more subtle shading<br>Higher values = stronger and darker occlusion<br><br><strong>Performance impact: </strong><em>Low</em></p></div>
+
+<div class=""><div class=""><h1 id="radius" data-anchor-id="radius" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Radius<a href="#radius" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Sets the sampling distance around each pixel for calculating Ambient Occlusion. A larger radius captures more of the surrounding area, creating a softer, more diffuse effect. However, it increases computation and can reduce performance.<br><br><strong>Performance impact: </strong><em>High</em></p></div>
+
+<div class=""><div class=""><h1 id="max-radius-in-pixels" data-anchor-id="max-radius-in-pixels" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Max Radius In Pixels<a href="#max-radius-in-pixels" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Specifies the maximum radius in pixels for collecting samples, which can be adjusted to fine-tune AO effects across different screen resolutions. A lower value reduces the area sampled for AO, improving performance on higher resolutions.<br><br><br><strong>Performance impact: </strong><em>Medium</em></p></div>
+
+<div class=""><div class=""><h1 id="falloff" data-anchor-id="falloff" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Falloff<a href="#falloff" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Defines the maximum distance from the camera where HBAO is applied. Objects farther than this distance will not receive the AO effect. Using a lower falloff can improve performance in scenes with many distant objects (especially large outdoor scenes). <br><br><strong>Performance impact: </strong><em>Depends on the application</em></p></div>
+
+<div class=""><div class=""><h1 id="directions" data-anchor-id="directions" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Directions<a href="#directions" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Controls the number of directions from which samples are taken to calculate the AO effect. Higher values increase shadow detail, particularly for complex surfaces, but at a high performance cost.<br><br><br><strong>Performance impact: </strong><em>High</em></p></div>
+
+<div class=""><div class=""><h1 id="samples" data-anchor-id="samples" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Samples<a href="#samples" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Determines the number of samples taken per pixel within the set radius for AO calculation. More samples yield smoother, more realistic shading at the cost of performance, while fewer samples increase performance but may appear grainier.<br><br><strong>Performance impact: </strong><em>High</em></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-category-cat-d665d978-f67f-4bef-a198-191339c4d508">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5l2 2h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"></path></svg>
+              <h1 aria-label="Getting Started">Getting Started</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">Getting Started</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 10 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><a href="#doc-doc-7cc2d2e7-5fe9-47d7-b75f-3f2f0f35d0bb" class="p-4 rounded-xl text-left transition-colors bg-stone-200 border border-stone-400 hover:bg-stone-300 dark:bg-indigo-900/50 dark:border-indigo-800 dark:hover:bg-indigo-700/70 block">
+                  <div class="flex items-center gap-2 text-lg font-semibold mb-1 text-stone-700 dark:text-gray-50">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                    <h3>General Setup</h3>
+                  </div>
+                  
+                </a><a href="#doc-doc-ab0746d3-e3f5-4aee-9ab7-71b2f7a52cd0" class="p-4 rounded-xl text-left transition-colors bg-stone-200 border border-stone-400 hover:bg-stone-300 dark:bg-indigo-900/50 dark:border-indigo-800 dark:hover:bg-indigo-700/70 block">
+                  <div class="flex items-center gap-2 text-lg font-semibold mb-1 text-stone-700 dark:text-gray-50">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                    <h3>XR</h3>
+                  </div>
+                  
+                </a></div>
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-doc-7cc2d2e7-5fe9-47d7-b75f-3f2f0f35d0bb">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <h1 aria-label="General Setup">General Setup</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" >
+                  <span class="cursor-default">Getting Started</span>
+                  <span aria-hidden="true">/</span>
+                </li>
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">General Setup</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 11 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        
+        
+        <div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">To begin using the asset in your Unity project, you&amp;#39;ll need to configure your URP Universal Renderer and URP Asset.</p></div>
+
+<div class=""><div class=""><h1 id="aom-renderer-feature" data-anchor-id="aom-renderer-feature" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">AOM Renderer Feature<a href="#aom-renderer-feature" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4 text-center"><div class="mx-auto" style="width: 50%;"><img src="images/Screenshot 2026-02-08 164108.png" alt="AOM Render Feature" class="w-full h-auto"><p class="text-sm italic text-gray-400 mt-2 mt-2 text-center">AOM Render Feature</p></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">In order to work with the physical shading model (without After Opaque), add a Renderer Asset to your URP that will take into account that you have SSAO enabled. This is so that when Unity builds your project, it does not remove the keywords that are necessary for Ambient Occlusion Master to work.</p></div>
+
+<div class="mb-4 text-center"><div class="mx-auto" style="width: 50%;"><img src="images/Screenshot 2026-02-08 174611.png" alt="SSAO Compile Render Data" class="w-full h-auto"><p class="text-sm italic text-gray-400 mt-2 mt-2 text-center">SSAO Compile Render Data</p></div></div>
+
+<div class="mb-4 text-center"><div class="mx-auto" style="width: 50%;"><img src="images/Screenshot 2026-02-08 174615.png" alt="URP Render Asset" class="w-full h-auto"><p class="text-sm italic text-gray-400 mt-2 mt-2 text-center">URP Render Asset</p></div></div>
+
+<div class=""><div class=""><h1 id="aom-volume-component" data-anchor-id="aom-volume-component" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">AOM Volume Component<a href="#aom-volume-component" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
+
+<div class="mb-4 text-center"><div class="mx-auto" style="width: 50%;"><img src="images/Screenshot 2026-02-08 164502.png" alt="AOM Volume Component" class="w-full h-auto"><p class="text-sm italic text-gray-400 mt-2 mt-2 text-center">AOM Volume Component</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-gray-100 dark:bg-zinc-900" id="doc-doc-ab0746d3-e3f5-4aee-9ab7-71b2f7a52cd0">
+    <div class="page-content">
+      
+      <div class="mb-4 bg-stone-200 border-b border-stone-400 dark:bg-indigo-900/60 dark:border-gray-700" style="margin-left: calc(var(--page-padding-left) * -1); margin-right: calc(var(--page-padding-right) * -1); margin-top: calc(var(--page-padding-top) * -1); width: calc(100% + var(--page-padding-left) + var(--page-padding-right));">
+        <div class="relative flex items-center py-2" style="padding-left: var(--page-padding-left); padding-right: var(--page-padding-right); padding-top: var(--page-padding-top);">
+          <div class="flex flex-col items-center gap-1 text-center w-full">
+            <div class="flex items-center gap-2 text-2xl font-bold leading-tight text-stone-600 dark:text-gray-300">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <h1 aria-label="XR">XR</h1>
+            </div>
+            <nav aria-label="Breadcrumb" class="flex justify-center">
+            <ol class="flex flex-wrap items-center justify-center gap-2 text-sm text-sm text-stone-500 dark:text-gray-400">
+              
+                <li class="flex items-center gap-2" >
+                  <span class="cursor-default">Getting Started</span>
+                  <span aria-hidden="true">/</span>
+                </li>
+                <li class="flex items-center gap-2" aria-current="page">
+                  <span class="cursor-default">XR</span>
+                  
+                </li>
+            </ol>
+          </nav>
+          </div>
+          <div class="absolute right-0 text-right text-xs text-gray-400 font-mono no-print" style="right: var(--page-padding-right);">
+            <p>Page 12 of 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-none">
+        
+        
+        <div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">To enable XR support - add the keywords highlighted in the picture.</p></div>
+
+<div class="mb-4 text-center"><div class="mx-auto" style="width: 60%;"><img src="images/Screenshot 2026-02-08 163648.png" alt="Custom scripting symbols" class="w-full h-auto"><p class="text-sm italic text-gray-400 mt-2 mt-2 text-center">Custom scripting symbols</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Page -->
+  <div class="page bg-gray-100 dark:bg-zinc-900">
+    <div class="page-content flex flex-col justify-center items-center text-center">
+      <div class="w-24 h-1 bg-gray-300 mb-8"></div>
+      <p class="text-gray-500">End of Document</p>
+      <p class="text-sm text-gray-400 mt-4">&copy; 2026 URP AOM. All rights reserved.</p>
+      <p class="text-xs text-gray-400 mt-1">Generated via SST-Docs</p>
+    </div>
+  </div>
+  <button type="button" class="fixed top-4 right-4 z-50 flex justify-center items-center gap-2 p-2 rounded font-bold rounded-md transition-colors text-stone-700 bg-stone-200 border border-stone-400 hover:bg-stone-300 dark:text-gray-100 dark:bg-indigo-900/50 dark:border-indigo-800 dark:hover:bg-indigo-700/70 cursor-pointer" style="position: fixed; top: 1rem; right: 1rem; z-index: 9999; pointer-events: auto;" data-theme-toggle aria-label="Toggle theme" title="Toggle light/dark mode">
+    <span data-theme-icon="sun" class="hidden">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </span>
+    <span data-theme-icon="moon" class="hidden">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+      </svg>
+    </span>
+  </button>
+  <script>
+    window.Prism = window.Prism || {};
+    window.Prism.manual = true;
+  </script>
+  <script src="../../static-styles/vendor/prism.js"></script>
+  <script src="../../static-styles/vendor/chart.umd.js"></script>
+  <script src="../../static-styles/vendor/splide.min.js"></script>
+  <script>
+  (function () {
+    var THEME_KEY = "theme";
+    var storedTheme = null;
+    try { storedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+    var prefersDark = false;
+    try {
+      prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    } catch (e) {}
+    var isDark = storedTheme ? storedTheme === "dark" : prefersDark;
+
+    var applyTheme = function (dark) {
+      var theme = dark ? "dark" : "light";
+      [document.documentElement, document.body].forEach(function (el) {
+        if (!el) return;
+        el.classList.toggle("dark", theme === "dark");
+        el.classList.toggle("light", theme === "light");
+        el.dataset.theme = theme;
+        el.style.colorScheme = theme;
+      });
+      var sunIcon = document.querySelector("[data-theme-icon='sun']");
+      var moonIcon = document.querySelector("[data-theme-icon='moon']");
+      if (sunIcon) sunIcon.classList.toggle("hidden", theme !== "dark");
+      if (moonIcon) moonIcon.classList.toggle("hidden", theme !== "light");
+    };
+
+    applyTheme(isDark);
+
+    if (window.Splide) {
+      document.querySelectorAll(".splide").forEach(function (el) {
+        var raw = el.getAttribute("data-splide-options");
+        var options = {};
+        if (raw) {
+          try { options = JSON.parse(raw); } catch (e) {}
+        }
+        try { new window.Splide(el, options).mount(); } catch (e) {}
+      });
+    }
+
+    document.querySelectorAll("[data-static-compare]").forEach(function (container) {
+      var range = container.querySelector("[data-static-compare-range]");
+      var beforeLabel = container.getAttribute("data-before-label") || "";
+      var afterLabel = container.getAttribute("data-after-label") || "";
+      var summary = container.querySelector("[data-static-compare-summary]");
+      var dragging = false;
+      var apply = function (value) {
+        var numeric = Number(value);
+        if (!isFinite(numeric)) {
+          numeric = Number(container.getAttribute("data-initial") || 50);
+        }
+        var clamped = Math.max(0, Math.min(100, numeric));
+        container.style.setProperty("--static-compare-position", clamped + "%");
+        if (summary) {
+          var beforeText = beforeLabel ? Math.round(clamped) + "% " + beforeLabel : "";
+          var afterText = afterLabel ? Math.round(100 - clamped) + "% " + afterLabel : "";
+          summary.textContent = beforeText && afterText ? beforeText + " / " + afterText : (beforeText || afterText);
+        }
+      };
+      var applyFromClientX = function (clientX) {
+        var rect = container.getBoundingClientRect();
+        if (!rect.width) return;
+        var percent = ((clientX - rect.left) / rect.width) * 100;
+        apply(percent);
+        if (range) range.value = String(Math.max(0, Math.min(100, percent)));
+      };
+      if (range) {
+        apply(range.value);
+        ["input", "change"].forEach(function (eventName) {
+          range.addEventListener(eventName, function (evt) {
+            var target = evt && evt.target && typeof evt.target.value !== "undefined" ? evt.target : range;
+            apply(target.value);
+          });
+        });
+      } else {
+        apply(container.getAttribute("data-initial") || 50);
+      }
+
+      container.addEventListener("pointerdown", function (event) {
+        dragging = true;
+        try { container.setPointerCapture(event.pointerId); } catch (e) {}
+        applyFromClientX(event.clientX);
+      });
+      container.addEventListener("pointermove", function (event) {
+        if (!dragging) return;
+        applyFromClientX(event.clientX);
+      });
+      var stopDrag = function (event) {
+        if (!dragging) return;
+        dragging = false;
+        try { container.releasePointerCapture(event.pointerId); } catch (e) {}
+      };
+      container.addEventListener("pointerup", stopDrag);
+      container.addEventListener("pointercancel", stopDrag);
+    });
+
+    document.querySelectorAll("[data-code-block]").forEach(function (block) {
+      var panels = Array.prototype.slice.call(block.querySelectorAll("[data-code-panel]"));
+      var tabs = Array.prototype.slice.call(block.querySelectorAll("[data-code-tab]"));
+      var body = block.querySelector(".static-code-body");
+      var toggleLabels = Array.prototype.slice.call(block.querySelectorAll("[data-code-toggle-label]"));
+      var setActive = function (index) {
+        panels.forEach(function (panel, i) {
+          panel.style.display = i === index ? "" : "none";
+        });
+        tabs.forEach(function (tab, i) {
+          var inactiveClass = tab.getAttribute("data-tab") || "";
+          var activeClass = tab.getAttribute("data-tab-active") || "";
+          var baseClass = tab.getAttribute("data-base") || "";
+          tab.className = (baseClass + " " + (i === index ? activeClass : inactiveClass)).trim();
+        });
+      };
+      if (tabs.length) {
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener("click", function () {
+            setActive(i);
+          });
+        });
+      }
+
+      var applyCollapsed = function (collapsed) {
+        if (!body) return;
+        if (collapsed) {
+          body.style.maxHeight = "0px";
+          body.style.opacity = "0";
+          body.style.overflow = "hidden";
+        } else {
+          body.style.maxHeight = "";
+          body.style.opacity = "1";
+          body.style.overflow = "";
+        }
+        block.setAttribute("data-code-collapsed", collapsed ? "true" : "false");
+        toggleLabels.forEach(function (label) {
+          label.textContent = collapsed ? "Show" : "Hide";
+        });
+      };
+
+      var toggleButtons = Array.prototype.slice.call(block.querySelectorAll("[data-code-action='toggle']"));
+      toggleButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var isCollapsed = block.getAttribute("data-code-collapsed") === "true";
+          applyCollapsed(!isCollapsed);
+        });
+      });
+
+      applyCollapsed(block.getAttribute("data-code-collapsed") === "true");
+
+      var copyButtons = Array.prototype.slice.call(block.querySelectorAll("[data-code-action='copy']"));
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var activePanel = panels.find(function (panel) { return panel.style.display !== "none"; }) || panels[0];
+          if (!activePanel) return;
+          var code = activePanel.querySelector("code");
+          var text = code ? code.textContent || "" : "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+        });
+      });
+
+      var downloadButtons = Array.prototype.slice.call(block.querySelectorAll("[data-code-action='download']"));
+      downloadButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var activePanel = panels.find(function (panel) { return panel.style.display !== "none"; }) || panels[0];
+          if (!activePanel) return;
+          var code = activePanel.querySelector("code");
+          var text = code ? code.textContent || "" : "";
+          var label = activePanel.getAttribute("data-code-label") || "code";
+          var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+          link.href = url;
+          link.download = label.replace(/[^a-z0-9._-]+/gi, "_");
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        });
+      });
+    });
+
+    var chartInstances = [];
+    var buildChartOptions = function (chartData, theme, type) {
+      var baseFont = {
+        family: "Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+        size: 12,
+      };
+      var options = {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: {
+            labels: {
+              color: theme.legendLabelColor || "#1f2937",
+              font: baseFont,
+            },
+          },
+          tooltip: {
+            backgroundColor: theme.tooltipBg || "#f9fafb",
+            titleColor: theme.tooltipTitleColor || "#111827",
+            bodyColor: theme.tooltipBodyColor || "#1f2937",
+            borderColor: theme.tooltipBorderColor || "#d1d5db",
+            borderWidth: 1,
+            titleFont: baseFont,
+            bodyFont: baseFont,
+          },
+        },
+      };
+      if (type === "radar" || type === "polarArea") {
+        options.scales = {
+          r: {
+            grid: { color: theme.gridLineColor || "rgba(0,0,0,0.05)", borderDash: [] },
+            angleLines: { color: theme.gridLineColor || "rgba(0,0,0,0.05)", borderDash: [] },
+            pointLabels: {
+              color: theme.axisTickColor || "#4b5563",
+              font: baseFont,
+            },
+            ticks: {
+              color: theme.axisTickColor || "#4b5563",
+              font: baseFont,
+            },
+          },
+        };
+      } else {
+        options.scales = {
+          x: {
+            grid: { color: theme.gridLineColor || "rgba(0,0,0,0.05)", borderDash: [] },
+            ticks: { color: theme.axisTickColor || "#4b5563", font: baseFont },
+          },
+          y: {
+            grid: { color: theme.gridLineColor || "rgba(0,0,0,0.05)", borderDash: [] },
+            ticks: { color: theme.axisTickColor || "#4b5563", font: baseFont },
+          },
+        };
+      }
+      return options;
+    };
+
+    var applyChartTheme = function (dark) {
+      chartInstances.forEach(function (entry) {
+        var theme = dark ? entry.themeDark : entry.theme;
+        entry.instance.options = buildChartOptions(entry.data, theme, entry.type);
+        entry.instance.update();
+      });
+    };
+
+    if (window.Chart) {
+      var typeMap = {
+        bar: "bar",
+        line: "line",
+        radar: "radar",
+        doughnut: "doughnut",
+        polarArea: "polarArea",
+        bubble: "bubble",
+        pie: "pie",
+        scatter: "scatter",
+      };
+      var isRadial = function (type) {
+        return type === "radar" || type === "polarArea";
+      };
+
+      document.querySelectorAll("canvas[data-chart]").forEach(function (canvas) {
+        var raw = canvas.getAttribute("data-chart");
+        if (!raw) return;
+        var payload;
+        try { payload = JSON.parse(raw); } catch (e) { return; }
+        if (!payload || !payload.data) return;
+
+        var chartData = payload.data;
+        var theme = (isDark ? payload.themeDark : payload.theme) || payload.theme || {};
+        var type = typeMap[chartData.type] || "bar";
+        var options = buildChartOptions(chartData, theme, type);
+        if (type === "radar") {
+          chartData.datasets = (chartData.datasets || []).map(function (dataset) {
+            if (typeof dataset.fill === "undefined") {
+              dataset.fill = false;
+            }
+            return dataset;
+          });
+        }
+
+        try {
+          var instance = new window.Chart(canvas, {
+            type: type,
+            data: {
+              labels: chartData.labels || [],
+              datasets: chartData.datasets || [],
+            },
+            options: options,
+          });
+          chartInstances.push({
+            instance: instance,
+            data: chartData,
+            theme: payload.theme || {},
+            themeDark: payload.themeDark || payload.theme || {},
+            type: type,
+          });
+        } catch (e) {}
+      });
+    }
+
+    var toggle = document.querySelector("[data-theme-toggle]");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        isDark = !isDark;
+        applyTheme(isDark);
+        try { localStorage.setItem(THEME_KEY, isDark ? "dark" : "light"); } catch (e) {}
+        applyChartTheme(isDark);
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

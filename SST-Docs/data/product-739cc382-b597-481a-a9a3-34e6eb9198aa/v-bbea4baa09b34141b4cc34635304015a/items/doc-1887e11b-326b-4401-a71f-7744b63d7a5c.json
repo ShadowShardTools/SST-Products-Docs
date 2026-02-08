@@ -1,0 +1,38 @@
+{
+  "id": "doc-1887e11b-326b-4401-a71f-7744b63d7a5c",
+  "title": "Introduction",
+  "content": [
+    {
+      "type": "text",
+      "textData": {
+        "text": "<strong>URP Ambient Occlusion Master</strong> is a Unity URP asset that enhances the way Ambient Occlusion is rendered in your projects.<br>It integrates directly into the Universal Render Pipeline using a dedicated Renderer Feature and a Volume Component, so you can enable and control Ambient Occlusion through Unity’s standard rendering workflow.<br>The asset includes multiple Ambient Occlusion techniques, allowing you to choose the style and quality level that best fits your project — from lightweight setups to higher fidelity solutions."
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Who This Is For",
+        "level": 2,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "This asset is designed for Unity URP developers who want:"
+      }
+    },
+    {
+      "type": "list",
+      "listData": {
+        "type": "ul",
+        "items": [
+          "Better AO control than the default URP solution",
+          "Flexible quality settings for different platforms (PC / mobile / XR)",
+          "A clean workflow using Unity’s standard URP Volume system"
+        ],
+        "inside": true
+      }
+    }
+  ]
+}
