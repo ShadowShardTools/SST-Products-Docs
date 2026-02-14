@@ -1,9 +1,9 @@
 {
   "version": "v-bbea4baa09b34141b4cc34635304015a",
-  "versionLabel": "v1.0",
+  "versionLabel": "v1.2",
   "versionData": {
     "version": "v-bbea4baa09b34141b4cc34635304015a",
-    "label": "v1.0"
+    "label": "v1.2"
   },
   "product": "product-739cc382-b597-481a-a9a3-34e6eb9198aa",
   "productLabel": "URP AOM",
@@ -11,7 +11,7 @@
     "product": "product-739cc382-b597-481a-a9a3-34e6eb9198aa",
     "label": "URP AOM"
   },
-  "generatedAt": "2026-02-08T20:57:42.165Z",
+  "generatedAt": "2026-02-14T21:49:36.943Z",
   "index": "index.html",
   "categories": [],
   "docs": [],
