@@ -106,7 +106,7 @@
       <div class="w-32 h-1 bg-blue-600 mb-6"></div>
       <p class="text-xl font-semibold text-sm text-gray-400">Version v1.2</p>
       <div class="mt-16 text-sm font-mono text-sm text-gray-400">
-        <p>Generated: 2/14/2026</p>
+        <p>Generated: 3/20/2026</p>
         <p>SST-Docs Engine</p>
       </div>
     </div>
@@ -562,10 +562,6 @@
 
 <div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300"><strong>Performance impact: </strong><em>Low</em></p></div>
 
-<div class=""><div class=""><h1 id="multibounce" data-anchor-id="multibounce" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">MultiBounce<a href="#multibounce" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
-
-<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">MultiBounce is an ambient occlusion technique that simulates how light bounces multiple times within crevices and occluded areas, leading to more realistic shading and softer AO. This is only available in Deferred mode, when you use After Opaque.<br><br><strong>Performance impact: </strong><em>Low</em></p></div>
-
 <div class=""><div class=""><h1 id="noise-type" data-anchor-id="noise-type" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Noise Type<a href="#noise-type" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
 
 <div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">This property defines the type of noise the Ambient Occlusion Master effect uses.<br><br><strong>Interleaved Gradient Noise:</strong> Uses interleaved gradient noise to generate static AO.<br><strong>Pseudo Random:</strong> Uses pseudo random noise to generate static AO.<br><strong>Blue Noise:</strong> Uses a selection of blue noise textures to generate dynamic AO. This creates an animated effect as the texture changes with every frame, as a result the AO effect is more subtle when the camera is in motion.<br><br><strong>Performance impact: </strong><em>Low</em></p></div>
@@ -573,6 +569,22 @@
 <div class=""><div class=""><h1 id="blur-mode" data-anchor-id="blur-mode" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Blur Mode<a href="#blur-mode" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
 
 <div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">This property defines the quality of blur that Unity applies to the AO effect. Higher quality blur creates a smoother, higher fidelity effect but requires more processing power.<br><strong></strong><br><strong>Performance impact: </strong><em>High</em></p></div>
+
+<div class=""><div class=""><h2 id="bilateral-blur" data-anchor-id="bilateral-blur" class="text-left font-bold scroll-mt-20 group relative text-2xl font-semibold text-gray-800 mb-4 mt-8 first:mt-0 dark:text-gray-100">Bilateral Blur<a href="#bilateral-blur" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h2></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">The <strong>Bilateral Blur</strong> is an edge-preserving filtering technique that smooths noise while maintaining sharp geometric boundaries. Unlike standard blurs, it takes both spatial distance and depth (or normal) differences into account.</p></div>
+
+<div class=""><div class=""><h2 id="gaussian-blur" data-anchor-id="gaussian-blur" class="text-left font-bold scroll-mt-20 group relative text-2xl font-semibold text-gray-800 mb-4 mt-8 first:mt-0 dark:text-gray-100">Gaussian Blur<a href="#gaussian-blur" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h2></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">The <strong>Gaussian Blur</strong> is a classic image filtering technique based on a weighted average using a Gaussian distribution. It provides smooth, uniform blurring and is widely used due to its simplicity and predictable results.</p></div>
+
+<div class=""><div class=""><h2 id="dual-kawase-blur" data-anchor-id="dual-kawase-blur" class="text-left font-bold scroll-mt-20 group relative text-2xl font-semibold text-gray-800 mb-4 mt-8 first:mt-0 dark:text-gray-100">Dual Kawase Blur<a href="#dual-kawase-blur" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h2></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300"><strong>Dual Kawase Blur</strong> offers a very high performance-to-quality ratio. It is typically more efficient than Gaussian blur for large-radius filtering due to its downsample/upsample approach, while remaining significantly cheaper than edge-aware methods such as Bilateral blur.</p></div>
+
+<div class=""><div class=""><h2 id="kawase-blur" data-anchor-id="kawase-blur" class="text-left font-bold scroll-mt-20 group relative text-2xl font-semibold text-gray-800 mb-4 mt-8 first:mt-0 dark:text-gray-100">Kawase Blur<a href="#kawase-blur" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h2></div></div>
+
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">The <strong>Kawase Blur</strong> is an iterative, downsample-based blur technique that achieves soft results with fewer samples than traditional methods. It works by repeatedly sampling neighboring pixels with increasing offsets.</p></div>
       </div>
     </div>
   </div>
@@ -843,7 +855,7 @@
 
 <div class=""><div class=""><h1 id="max-radius-in-pixels" data-anchor-id="max-radius-in-pixels" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Max Radius In Pixels<a href="#max-radius-in-pixels" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
 
-<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Specifies the maximum radius in pixels for collecting samples, which can be adjusted to fine-tune AO effects across different screen resolutions. A lower value reduces the area sampled for AO, improving performance on higher resolutions.<br><br><br><strong>Performance impact: </strong><em>Medium</em></p></div>
+<div class="mb-4"><p class="text-left text-base text-gray-700 mb-2 leading-relaxed dark:text-gray-300">Specifies the maximum radius in pixels for collecting samples, which can be adjusted to fine-tune AO effects across different screen resolutions. A lower value reduces the area sampled for AO, improving performance on higher resolutions.<br><br><strong>Performance impact: </strong><em>Medium</em></p></div>
 
 <div class=""><div class=""><h1 id="falloff" data-anchor-id="falloff" class="text-left font-bold scroll-mt-20 group relative text-3xl font-bold text-stone-600 mb-3 mt-8 first:mt-0 dark:text-indigo-400">Falloff<a href="#falloff" class="ml-2 inline-block text-stone-400 hover:text-blue-500 dark:text-gray-400" aria-label="Anchor link">#</a></h1></div></div>
 

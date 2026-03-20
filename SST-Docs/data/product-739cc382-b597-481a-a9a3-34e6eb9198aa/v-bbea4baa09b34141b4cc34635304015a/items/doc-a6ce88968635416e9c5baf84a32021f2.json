@@ -41,7 +41,7 @@
     {
       "type": "text",
       "textData": {
-        "text": "Specifies the maximum radius in pixels for collecting samples, which can be adjusted to fine-tune AO effects across different screen resolutions. A lower value reduces the area sampled for AO, improving performance on higher resolutions.<br><br><br><strong>Performance impact: </strong><em>Medium</em>"
+        "text": "Specifies the maximum radius in pixels for collecting samples, which can be adjusted to fine-tune AO effects across different screen resolutions. A lower value reduces the area sampled for AO, improving performance on higher resolutions.<br><br><strong>Performance impact: </strong><em>Medium</em>"
       }
     },
     {

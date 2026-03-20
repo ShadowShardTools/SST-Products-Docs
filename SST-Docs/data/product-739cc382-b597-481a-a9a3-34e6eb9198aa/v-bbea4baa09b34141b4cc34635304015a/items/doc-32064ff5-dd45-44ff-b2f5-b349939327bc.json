@@ -19,20 +19,6 @@
     {
       "type": "title",
       "titleData": {
-        "text": "MultiBounce",
-        "level": 1,
-        "enableAnchorLink": true
-      }
-    },
-    {
-      "type": "text",
-      "textData": {
-        "text": "MultiBounce is an ambient occlusion technique that simulates how light bounces multiple times within crevices and occluded areas, leading to more realistic shading and softer AO. This is only available in Deferred mode, when you use After Opaque.<br><br><strong>Performance impact: </strong><em>Low</em>"
-      }
-    },
-    {
-      "type": "title",
-      "titleData": {
         "text": "Noise Type",
         "level": 1,
         "enableAnchorLink": true
@@ -56,6 +42,62 @@
       "type": "text",
       "textData": {
         "text": "This property defines the quality of blur that Unity applies to the AO effect. Higher quality blur creates a smoother, higher fidelity effect but requires more processing power.<br><strong></strong><br><strong>Performance impact: </strong><em>High</em>"
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Bilateral Blur",
+        "level": 2,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "The <strong>Bilateral Blur</strong> is an edge-preserving filtering technique that smooths noise while maintaining sharp geometric boundaries. Unlike standard blurs, it takes both spatial distance and depth (or normal) differences into account."
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Gaussian Blur",
+        "level": 2,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "The <strong>Gaussian Blur</strong> is a classic image filtering technique based on a weighted average using a Gaussian distribution. It provides smooth, uniform blurring and is widely used due to its simplicity and predictable results."
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Dual Kawase Blur",
+        "level": 2,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "<strong>Dual Kawase Blur</strong> offers a very high performance-to-quality ratio. It is typically more efficient than Gaussian blur for large-radius filtering due to its downsample/upsample approach, while remaining significantly cheaper than edge-aware methods such as Bilateral blur."
+      }
+    },
+    {
+      "type": "title",
+      "titleData": {
+        "text": "Kawase Blur",
+        "level": 2,
+        "enableAnchorLink": true
+      }
+    },
+    {
+      "type": "text",
+      "textData": {
+        "text": "The <strong>Kawase Blur</strong> is an iterative, downsample-based blur technique that achieves soft results with fewer samples than traditional methods. It works by repeatedly sampling neighboring pixels with increasing offsets."
       }
     }
   ]
